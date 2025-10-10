@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPriced!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="src/Vector.svg" type="image/x-icon">
+</head>
+
+<body>
+
+  <div class="wrap">
+    <div class="header">
+        <div class="logo"><span>i</span>PRICED!</div>
+        <div class="header-actions">
+            <button id="btnLogout" class="logout-button" title="Sair">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            </button>
+        </div>
+    </div>
+    <div class="card">
+      
+      <div class="mobile-menu">
+        <button id="mobileMenuBtn" class="mobile-menu-btn">Menu ☰</button>
+        <div id="mobileDropdown" class="dropdown-content">
+          <a href="#" class="mobile-tab" data-view="view-ingredientes">Ingredientes</a>
+          <a href="#" class="mobile-tab" data-view="view-receitas">Receitas</a>
+          <a href="#" class="mobile-tab" data-view="view-encomendas">Encomendas</a>
+          <a href="#" class="mobile-tab" data-view="view-custos">Custos</a>
+          <a href="#" class="mobile-tab" data-view="view-ifood">Calculadora iFood</a>
+          <a href="#" class="mobile-tab" data-view="view-conversor">Conversor</a>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-view="view-ingredientes">Ingredientes</button>
+        <button class="tab" data-view="view-receitas">Receitas</button>
+        <button class="tab" data-view="view-encomendas">Encomendas</button>
+        <button class="tab" data-view="view-custos">Custos</button>
+        <button class="tab" data-view="view-ifood">Calculadora iFood</button>
+        <button class="tab" data-view="view-conversor">Conversor</button>
+      </div>
+
+      <section id="view-ingredientes" class="view active">
+        <h2>Novo ingrediente</h2>
+        <div class="grid-2">
+          <div>
+            <label class="small">Nome do ingrediente</label>
+            <input id="ing-nome" class="input" placeholder="Ex.: Açúcar refinado" />
+          </div>
+          <div>
+            <label class="small">Preço pago (R$)</label>
+            <input id="ing-preco" type="number" step="0.01" class="input" placeholder="Ex.: 7,90" />
+          </div>
+        </div>
+        <div class="inline" style="margin-top:8px">
+          <input id="ing-qtd" class="input" type="number" min="0" step="0.01" placeholder="Quantidade" />
+          <select id="ing-unit" class="select">
+            <option value="" selected disabled>Un de medida</option>
+            <option>g</option><option>ml</option><option>kg</option><option>L</option><option>un</option>
+          </select>
+        </div>
+        <button id="btn-add-ing" class="primary" style="margin-top:10px">Adicionar ingrediente</button>
+        <div class="list" id="lista-ingredientes"></div>
+      </section>
+
+      <section id="view-receitas" class="view">
+        <div>
+          <label class="small">Nome da receita</label>
+          <input id="rec-nome" class="input" placeholder="Ex.: Bolo de cenoura" />
+        </div>
+        <div class="inline" style="margin: 15px 0 10px 0">
+          <div class="small" style="flex:2;color:#6a6a77">Ingredientes</div>
+          <div class="small" style="flex:1;color:#6a6a77">Qt usada</div>
+          <div class="small" style="flex:1;color:#6a6a77">Un de medida</div>
+        </div>
+        <div id="rec-rows"></div>
+        <div class="inline" style="margin-top:6px">
+          <button id="btn-add-row" class="link">Adicionar mais ingredientes</button>
+          <div style="flex:1"></div>
+        </div>
+        <hr>
+        <div class="grid-2" style="margin-top:8px">
+            <div>
+                <label class="small">Embalagem</label>
+                <select id="rec-embalagem" class="select"></select>
+            </div>
+            <div>
+                <label class="small">Mão de obra (R$)</label>
+                <input id="rec-mao" type="number" step="0.01" class="input" placeholder="Ex.: 15,00" />
+            </div>
+        </div>
+        <div class="grid-2">
+             <div>
+                <label class="small opt">Rendimento (opcional)</label>
+                <input id="rec-rendimento" type="number" class="input" placeholder="Ex.: 12" />
+            </div>
+            <div>
+                <label class="small">Custos fixos (%)</label>
+                <input id="rec-custos-fixos" type="number" class="input" value="10" placeholder="Ex: 10%" />
+            </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px">
+          <div>
+            <label class="small">Margem de lucro (%)</label>
+            <input id="rec-margem" type="number" class="input" value="30" />
+          </div>
+          <div style="display:flex;gap:10px;align-items:end; padding-bottom: 9px;">
+            <button id="btn-calcular" class="primary" style="background: #92C3BF">Calcular</button>
+            <button id="btn-salvar-receita" class="primary" style="background:#23535c">Salvar receita</button>
+          </div>
+        </div>
+        <div id="rec-resultado" class="result-card" style="display:none"></div>
+        <h2 style="margin-top:14px">Receitas salvas</h2>
+        <div class="list" id="lista-receitas"></div>
+      </section>
+
+      <section id="view-encomendas" class="view">
+        <h2>Nova encomenda</h2>
+        <div class="grid-2">
+          <div>
+            <label class="small">Nome do cliente</label>
+            <input id="enc-nome" class="input" placeholder="Ex.: Maria Silva" />
+          </div>
+          <div>
+            <label class="small">Data de entrega</label>
+            <input id="enc-data" type="date" class="input" />
+          </div>
+        </div>
+        <h3 class="subheader">Produtos da Encomenda</h3>
+        <div id="produtos-encomenda" class="list" style="margin-top:10px"></div>
+        <button id="btn-add-prod-encomenda" class="link">Adicionar receita à encomenda</button>
+        <hr>
+        <h3 class="subheader">Financeiro</h3>
+        <div class="grid-2">
+            <div>
+                <label class="small">Sinal pago (R$)</label>
+                <input id="enc-sinal" type="number" step="0.01" class="input" placeholder="0,00" />
+            </div>
+            <div>
+                <label class="small">Status do Pagamento</label>
+                <select id="enc-status-pgto" class="select">
+                    <option>Pendente</option>
+                    <option>Sinal Pago</option>
+                    <option>Pago Integralmente</option>
+                </select>
+            </div>
+        </div>
+        <div class="result-card" id="enc-total-card">
+            <div class="result-row">
+                <span class="result-title">Valor Total da Encomenda</span>
+                <span class="result-title" id="enc-valor-total">R$ 0,00</span>
+            </div>
+        </div>
+        <button id="btn-add-enc" class="primary" style="margin-top:10px">Adicionar encomenda</button>
+        <h2 style="margin-top:14px">Próximas encomendas</h2>
+        <div class="list" id="lista-encomendas"></div>
+      </section>
+
+      <section id="view-custos" class="view">
+          <h2>Gestão de Custos</h2>
+          <p class="description" style="font-size: 14px; margin-top:-5px; margin-bottom: 15px;">Cadastre embalagens e seus custos fixos para uma precificação mais precisa.</p>
+          
+          <h3 class="subheader">Embalagens e Custos Variáveis</h3>
+          <div class="grid-2">
+              <div>
+                  <label class="small">Nome da embalagem</label>
+                  <input id="custo-nome" class="input" placeholder="Ex: Caixa para bolo P">
+              </div>
+              <div>
+                <label class="small">Custo unitário (R$)</label>
+                <input id="custo-valor" type="number" step="0.01" class="input" placeholder="Ex: 3,50">
+              </div>
+          </div>
+          <button id="btn-add-custo-var" class="primary" style="margin-top: -5px;">Adicionar Custo</button>
+          <div class="list" id="lista-custos-variaveis"></div>
+      </section>
+
+      <section id="view-ifood" class="view">
+          <h2>Calculadora de Preços iFood</h2>
+          <p class="description" style="font-size: 14px; margin-top:-5px; margin-bottom: 15px;">
+              Calcule o preço de venda ideal para o iFood, considerando taxas e custos de delivery.
+          </p>
+      
+          <div>
+              <label class="small">Selecione uma de suas receitas salvas</label>
+              <select id="ifood-receita-select" class="select"></select>
+          </div>
+      
+          <div class="grid-2" style="margin-top:8px">
+              <div>
+                  <label class="small">Preço de Venda no iFood (R$)</label>
+                  <input id="ifood-preco-venda" type="number" step="0.01" class="input" placeholder="Ex: 25,90" />
+              </div>
+              <div>
+                  <label class="small">Taxa do Plano iFood (%)</label>
+                  <input id="ifood-taxa-plano" type="number" step="0.01" class="input" placeholder="Ex: 23" />
+              </div>
+          </div>
+          
+          <div class="grid-2" style="margin-top:8px">
+              <div>
+                  <label class="small">Embalagem de Delivery (R$)</label>
+                  <input id="ifood-custo-embalagem" type="number" step="0.01" class="input" placeholder="Ex: 2,50" />
+              </div>
+               <div>
+                  <label class="small opt">Outros custos por pedido (R$)</label>
+                  <input id="ifood-outros-custos" type="number" step="0.01" class="input" placeholder="Ex: 1,00" />
+              </div>
+          </div>
+      
+          <button id="btn-calcular-ifood" class="primary" style="margin-top:10px">Calcular Lucro</button>
+      
+          <div id="ifood-resultado" class="result-card" style="display:none; margin-top: 15px;"></div>
+      </section>
+
+      <section id="view-conversor" class="view">
+        <h2>Conversor de Medidas</h2>
+        <div class="pill">Básico</div>
+        <div class="inline" style="margin-top:8px">
+          <input id="conv-val" class="input" type="number" step="0.01" placeholder="Valor" />
+          <select id="conv-from" class="select">
+            <option value="" disabled selected>De</option>
+            <option>g</option><option>kg</option><option>ml</option><option>L</option><option>un</option>
+          </select>
+          <select id="conv-to" class="select">
+            <option value="" disabled selected>Para</option>
+            <option>g</option><option>kg</option><option>ml</option><option>L</option><option>un</option>
+          </select>
+        </div>
+        <button id="btn-conv-basico" class="primary" style="margin-top:8px">Converter</button>
+        <div id="conv-res-basico" class="result-card" style="display:none"></div>
+        <div class="pill" style="margin-top:14px">Culinário</div>
+        <div class="inline" style="margin-top:8px">
+          <input id="cul-val" class="input" type="number" step="0.01" placeholder="Quantidade" />
+          <select id="cul-from" class="select">
+            <option value="" disabled selected>Medida</option>
+            <option value="cup_sugar">Xícara (açúcar)</option>
+            <option value="cup_flour">Xícara (farinha)</option>
+            <option value="tbsp">Colher de sopa</option>
+            <option value="tsp">Colher de chá</option>
+            <option value="egg">Ovo médio</option>
+          </select>
+          <select id="cul-to" class="select">
+            <option value="" disabled selected>Para</option>
+            <option value="g">g</option><option value="ml">ml</option><option value="un">un</option>
+          </select>
+        </div>
+        <button id="btn-conv-cul" class="primary" style="margin-top:8px">Converter</button>
+        <div id="conv-res-cul" class="result-card" style="display:none"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <div id="selectReceitaModal" class="modal-overlay" style="display: none;">
+      <div class="modal-content card">
+          <h2>Adicionar Receita à Encomenda</h2>
+          <div id="modal-lista-receitas" class="list"></div>
+          <div class="modal-actions">
+              <button type="button" id="btnCancelModal" class="secondary">Cancelar</button>
+          </div>
+      </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
